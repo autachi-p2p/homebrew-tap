@@ -4,11 +4,9 @@ cask "autachi-vpn" do
   on_macos do
     sha256 "828e6965cb6e1f5ca3a9515719075ed09f3a9e00124272901f7ff255908de3e1"
 
-    url "https://github.com/autachi-p2p/autachi-vpn/releases/download/v-0.1.0/autachi-vpn-0.1.0.pkg"
+    url "https://github.com/autachi-p2p/autachi-vpn/releases/download/v-#{version}/autachi-vpn-#{version}.pkg"
 
-    depends_on macos: :big_sur
-
-    pkg "autachi-vpn-0.1.0.pkg"
+    pkg "autachi-vpn-#{version}.pkg"
 
     # The networks and keys in /Library/Application Support/autachi-vpn stay.
     uninstall launchctl: "com.autachi.vpn",
@@ -19,12 +17,12 @@ cask "autachi-vpn" do
     on_arm do
       sha256 "2ab7409afcb4dad37a4a822e63489e59a18bfd4af916c973ea9dd8ad17627e1c"
 
-      url "https://github.com/autachi-p2p/autachi-vpn/releases/download/v-0.1.0/autachi-vpn-0.1.0-linux-aarch64.tar.gz"
+      url "https://github.com/autachi-p2p/autachi-vpn/releases/download/v-#{version}/autachi-vpn-#{version}-linux-aarch64.tar.gz"
     end
     on_intel do
       sha256 "18cdb6a980519744f58a4561267fc25c093daea5d4d9d474b6930d69788751e5"
 
-      url "https://github.com/autachi-p2p/autachi-vpn/releases/download/v-0.1.0/autachi-vpn-0.1.0-linux-x86_64.tar.gz"
+      url "https://github.com/autachi-p2p/autachi-vpn/releases/download/v-#{version}/autachi-vpn-#{version}-linux-x86_64.tar.gz"
     end
 
     binary "bin/autachi-vpn"
