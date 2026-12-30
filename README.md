@@ -8,6 +8,4 @@ brew trust --cask autachi-p2p/tap/autachi-vpn
 brew install --cask autachi-p2p/tap/autachi-vpn
 ```
 
-On Linux, Homebrew then shows the command that starts the VPN service.
-
-`brew upgrade` installs new versions.
+This also starts the VPN service. `brew upgrade` installs new versions.
