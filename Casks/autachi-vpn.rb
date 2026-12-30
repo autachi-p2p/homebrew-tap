@@ -51,15 +51,26 @@ cask "autachi-vpn" do
           must_succeed:   false,
           print_stderr:   false,
           writable_paths: ["#{Dir.home}/.local/share/mime", "#{Dir.home}/.local/share/applications"]
+
+      # Uninstalls first because `install` keeps a service that already exists, e.g.
+      # one that was installed without Homebrew. Containers often have no systemd.
+      run "/bin/sh",
+          args:         ["-c", 'test ! -d /run/systemd/system || { "$0" uninstall && "$0" install; }',
+                         "{{staged_path}}/bin/autachi-vpn"],
+          sudo:         true,
+          must_succeed: false
     end
 
-    caveats <<~EOS
-      The VPN runs as a service. Start it now and update it after each
-      `brew upgrade` with:
-        sudo #{HOMEBREW_PREFIX}/bin/autachi-vpn install
+    # Also runs before an upgrade. The networks and keys in /etc/autachi-vpn stay.
+    uninstall script: {
+      executable: "bin/autachi-vpn",
+      args:       ["uninstall"],
+      sudo:       true,
+    }
 
-      Before you uninstall Autachi VPN, remove the service with:
-        sudo #{HOMEBREW_PREFIX}/bin/autachi-vpn uninstall
+    caveats <<~EOS
+      The VPN runs as a service. If it didn't start, start it with:
+        sudo #{HOMEBREW_PREFIX}/bin/autachi-vpn install
     EOS
   end
 
