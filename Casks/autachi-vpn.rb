@@ -1,8 +1,8 @@
 cask "autachi-vpn" do
-  version "0.2.0"
+  version "0.3.0"
 
   on_macos do
-    sha256 "79f3fb220f0f587d9e5ca3dab6838ceb15f672a5dc138564d4a1d287e9d932c4"
+    sha256 "2398339e63b775b718927848190bcc463cadbe9c12907c47a5c0ed3d8ae0721c"
 
     url "https://github.com/autachi-p2p/autachi-vpn/releases/download/v-#{version}/autachi-vpn-#{version}.pkg"
 
@@ -15,12 +15,12 @@ cask "autachi-vpn" do
   end
   on_linux do
     on_arm do
-      sha256 "58325b499f0404a350abe7973e8aac562dd0f223f090253901b15b31add064cf"
+      sha256 "8067462935c7d32bf2f3a154beae6cbb335cd780abb976879cb2efe9c85aac15"
 
       url "https://github.com/autachi-p2p/autachi-vpn/releases/download/v-#{version}/autachi-vpn-#{version}-linux-aarch64.tar.gz"
     end
     on_intel do
-      sha256 "b4f996a95c31606072978987fdbb6596c5ceb7724690ddb63d83ae5f2f4d444e"
+      sha256 "761c285175dc0b14ac18ce8e7d723fe929ca8a99f6585aedd057687541646654"
 
       url "https://github.com/autachi-p2p/autachi-vpn/releases/download/v-#{version}/autachi-vpn-#{version}-linux-x86_64.tar.gz"
     end
